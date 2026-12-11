@@ -1,0 +1,8 @@
+#!/usr/bin/env bash
+# Runs inside a restored tab; the record holds the cwd because claude --resume only finds sessions of the current folder.
+set -euo pipefail
+f=${CLAUDE_LIVE_SESSIONS:-$HOME/.claude/live-sessions}/restoring/$1
+read -r _ _ cwd < "$f"
+rm -f "$f"
+cd "$cwd"
+exec bash -lic 'claude --resume "$0"; exec bash -l' "$1"

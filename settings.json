@@ -73,6 +73,24 @@
             "command": "/home/wouter/projects/.claude/hooks/fleet-mode.sh"
           }
         ]
+      },
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "~/.claude/session-restore/register.sh"
+          }
+        ]
+      }
+    ],
+    "SessionEnd": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "~/.claude/session-restore/unregister.sh"
+          }
+        ]
       }
     ]
   },

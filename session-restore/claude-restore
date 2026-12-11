@@ -1,0 +1,19 @@
+#!/usr/bin/env bash
+# Reopens a Windows Terminal tab per Claude session that was killed by the last reboot.
+set -euo pipefail
+dir=${CLAUDE_LIVE_SESSIONS:-$HOME/.claude/live-sessions}
+boot=$(cat "${BOOT_ID_FILE:-/proc/sys/kernel/random/boot_id}")
+resume=$(cd "$(dirname "$(readlink -f "$0")")" && pwd)/resume
+mkdir -p "$dir/restoring"
+args=(-w 0)
+for f in "$dir"/*; do
+  [ -f "$f" ] || continue
+  read -r b _ cwd < "$f"
+  [ "$b" = "$boot" ] && continue
+  id=$(basename "$f")
+  mv "$f" "$dir/restoring/$id"
+  [ ${#args[@]} -gt 2 ] && args+=(";")
+  args+=(nt --title "$(basename "$cwd")" wsl.exe -d "${WSL_DISTRO_NAME:-Ubuntu}" --exec "$resume" "$id")
+done
+[ ${#args[@]} -gt 2 ] && "${WT:-wt.exe}" "${args[@]}"
+exit 0

@@ -76,3 +76,6 @@ skills/writing-great-skills
 _bmad/
 backups/
 nul
+
+# session-restore runtime state
+live-sessions/
