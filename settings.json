@@ -11,6 +11,7 @@
     "sessionUrl": false
   },
   "includeGitInstructions": false,
+  "remoteControlAtStartup": true,
   "permissions": {
     "allow": [
       "Bash(git *)",
